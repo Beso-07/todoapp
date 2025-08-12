@@ -13,13 +13,13 @@ class HiveHelper {
   }
 
   static Future<void> getMyNotes() async {
-    var notes = box.get(noteKey);
-    if (notes != null) {
-      myNotes = List<String>.from(notes);
-    } else {
-      myNotes = [];
-    }
+  var notes = box.get(noteKey);
+  if (notes != null) {
+    myNotes = List<String>.from(notes);
+  } else {
+    myNotes = [];
   }
+}
 
   static void removeNote(int index) async {
     myNotes.removeAt(index);
@@ -35,4 +35,6 @@ class HiveHelper {
     myNotes[index] = noteText;
     await box.put(noteKey, myNotes);
   }
+
+  
 }

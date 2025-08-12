@@ -28,7 +28,7 @@ class _HomePageState extends State<HomePage> {
               'To Do List ',
               style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
             ),
-            Image.asset('assets/check-list.png', width: 40),
+            Image.asset('assets/images/check-list.png', width: 40),
           ],
         ),
       ),

@@ -17,64 +17,19 @@ class NoteItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-  showDialog(
-    context: context,
-    builder: (context) {
-      return Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        insetPadding: const EdgeInsets.all(20),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // العنوان + زر الإغلاق
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    "Note Details",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close, color: Colors.red),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxHeight: 300, 
-                ),
-                child: Scrollbar(
-                  thumbVisibility: true,
-                  child: SingleChildScrollView(
-                    child: Text(
-                      noteText,
-                      style: const TextStyle(fontSize: 16),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
-},
+        showDialog(
+          context: context,
+          builder: (context) {
+            return NoteDetails(noteText: noteText);
+          },
+        );
+      },
 
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Container(
           width: double.infinity,
-          height: 60,
+          height: 80,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             color: const Color(0xffD4D9DC),
@@ -85,12 +40,19 @@ class NoteItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  child: Text(
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    noteText,
-                    style: const TextStyle(fontSize: 18),
-                    softWrap: true,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      noteText,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontFamily: 'Lora',
+                        fontWeight: FontWeight.w700,
+                      ),
+                      softWrap: true,
+                    ),
                   ),
                 ),
                 Row(
